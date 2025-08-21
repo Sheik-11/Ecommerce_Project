@@ -1,0 +1,39 @@
+name: 'dbt_project'
+version: '1.0.0'
+config-version: 2
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+profile: 'dbt_project'
+
+# Default configs for models
+models:
+  dbt_project:
+    +materialized: view
+    raw:   # Raw layer (just pass-through)
+      +schema: "{{ var('raw_schema', 'RAW') }}"
+      +materialized: view
+    staging:  # Cleaned & standardized
+      +schema: "{{ var('staging_schema', 'STG') }}"
+      +materialized: view
+    intermediate:  # Aggregations & joins
+      +schema: "{{ var('intermediate_schema', 'INT') }}"
+      +materialized: table
+    marts:  # Final business tables
+      +schema: "{{ var('marts_schema', 'MART') }}"
+      +materialized: table
+
+# Schema variables (can override via CLI)
+vars:
+  raw_database: "ECOMMERCE_DB"
+  raw_schema: "RAW"
+  staging_schema: "STG"
+  intermediate_schema: "INT"
+  marts_schema: "MART"
+
+packages-install-path: "dbt_packages"

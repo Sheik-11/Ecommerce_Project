@@ -1,0 +1,2 @@
+[32m2025-08-21 15:43:00 +0530[0m - dagster - [34mDEBUG[0m - host_upload_s3_to_snowflake - 528c11a2-d75b-47e8-8c5b-6789c91446c5 - 26260 - LOGS_CAPTURED - Started capturing logs in process (pid: 26260).
+[32m2025-08-21 15:43:00 +0530[0m - dagster - [34mDEBUG[0m - host_upload_s3_to_snowflake - 528c11a2-d75b-47e8-8c5b-6789c91446c5 - 26260 - upload_latest_to_s3 - STEP_START - Started execution of step "upload_latest_to_s3".

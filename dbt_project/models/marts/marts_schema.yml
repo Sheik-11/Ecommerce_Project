@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: dim_customer
+    columns:
+      - name: customer_sk
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: dim_product
+    columns:
+      - name: product_sk
+        tests: [not_null, unique]
+      - name: product_id
+        tests: [not_null, unique]
+
+  - name: dim_date
+    columns:
+      - name: date_day
+        tests: [not_null, unique]
+
+  - name: fct_orders
+    columns:
+      - name: order_sk
+        tests: [not_null, unique]
+      - name: order_id
+        tests: [not_null, unique]
+      - name: order_status
+        tests:
+          - accepted_values:
+              values: ['placed','shipped','delivered','cancelled','returned']
+
+  - name: fct_order_items
+    columns:
+      - name: order_item_sk
+        tests: [not_null, unique]
+      - name: total_price
+        tests: [non_negative_amounts]
+
+  - name: fct_payments
+    columns:
+      - name: payment_sk
+        tests: [not_null, unique]
+      - name: payment_status
+        tests:
+          - accepted_values:
+              values: ['pending','successful','failed','refunded']
+
+  - name: fct_shipments
+    columns:
+      - name: shipment_sk
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['shipped','in_transit','delayed','delivered']

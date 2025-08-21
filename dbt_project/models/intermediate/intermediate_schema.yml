@@ -1,0 +1,20 @@
+version: 2
+models:
+  - name: int_orders_enriched
+    tests:
+      - payment_sum_matches_order_total:
+          order_id_col: order_id
+          order_total_col: total_amount
+          payment_model: ref('stg_payments')
+          payment_order_id_col: order_id
+          payment_amount_col: amount
+          tolerance: 0.01
+
+  - name: int_order_items_enriched
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null

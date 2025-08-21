@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ var('raw_database') }}"
+    schema: "{{ var('raw_schema') }}"
+    tables:
+      - name: e_customers
+        description: "Raw customer master data from ecommerce platform"
+      - name: e_products
+        description: "Raw product master data"
+      - name: e_categories
+        description: "Product category hierarchy"
+      - name: e_orders
+        description: "Order header data"
+      - name: e_order_items
+        description: "Order line items data"
+      - name: e_payments
+        description: "Payment transactions"
+      - name: E_SHIPMENTS
+        description: "Shipping details per order"
+      - name: e_reviews
+        description: "Customer reviews and ratings"
+      - name: e_inventory
+        description: "Product stock / warehouse inventory"

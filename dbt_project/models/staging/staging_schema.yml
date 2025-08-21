@@ -1,0 +1,131 @@
+version: 2
+
+models:
+  - name: stg_customers
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: email
+        tests:
+          - not_null
+          - dbt_utils.expression_is_true:
+              expression: "email like '%@%'"
+      - name: account_status
+        tests:
+          - valid_status_values:
+              allowed_values: ["'active'", "'inactive'", "'suspended'"]
+
+  - name: stg_products
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['active','discontinued']
+      - name: price
+        tests:
+          - non_negative_amounts
+
+  - name: stg_categories
+    columns:
+      - name: category_id
+        tests: [not_null, unique]
+      - name: parent_category_id
+        tests:
+          - relationships:
+              to: ref('stg_categories')
+              field: category_id
+              where: "parent_category_id is not null"
+
+  - name: stg_orders
+    columns:
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: total_amount
+        tests: [non_negative_amounts]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['placed','shipped','delivered','cancelled','returned']
+
+  - name: stg_order_items
+    tests:
+      - unique_across_columns:
+          column_list: ['order_item_id']
+    columns:
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+  - name: stg_payments
+    columns:
+      - name: payment_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: amount
+        tests: [non_negative_amounts]
+      - name: payment_status
+        tests:
+          - accepted_values:
+              values: ['pending','successful','failed','refunded']
+
+  - name: stg_shipments
+    columns:
+      - name: shipment_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests:
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['shipped','in_transit','delayed','delivered']
+
+  - name: stg_reviews
+    columns:
+      - name: review_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+      - name: rating
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 1
+              max_value: 5
+
+  - name: stg_inventory
+    columns:
+      - name: warehouse_id
+        tests: [not_null]
+      - name: product_id
+        tests:
+          - relationships:
+              to: ref('stg_products')
+              field: product_id

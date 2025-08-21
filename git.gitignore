@@ -1,0 +1,4 @@
+dagster_project/.tmp_dagster_home_*/
+__pycache__/
+*.pyc
+*.zip
